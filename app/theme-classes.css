@@ -1,0 +1,221 @@
+/* ============================================================================
+   Theme-Aware Utility Classes
+   ============================================================================ */
+
+/* Glass Effects */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border-color: var(--wa-border);
+}
+
+.glass-card-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border-color: var(--wa-border-strong);
+}
+
+/* Surface Backgrounds */
+.surface-primary {
+  background: var(--surface);
+}
+
+.surface-secondary {
+  background: var(--surface-2);
+}
+
+.surface-tertiary {
+  background: var(--surface-3);
+}
+
+.surface-selected {
+  background: var(--surface-selected);
+}
+
+/* Gradient Backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--coral-500), var(--amber-500)) !important;
+}
+
+.gradient-primary-hover {
+  background: linear-gradient(135deg, var(--coral-600), var(--amber-600)) !important;
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, var(--jade-500), var(--jade-600)) !important;
+}
+
+.gradient-danger {
+  background: linear-gradient(135deg, var(--red-500), var(--red-600)) !important;
+}
+
+.gradient-coral {
+  background: linear-gradient(135deg, var(--coral-500), var(--coral-600)) !important;
+}
+
+/* Text Gradients */
+.text-gradient-primary {
+  background: linear-gradient(135deg, var(--coral-500), var(--amber-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shadows */
+.shadow-card {
+  box-shadow: 0 1px 3px oklch(0.24 0.02 40 / 0.04), 0 12px 32px oklch(0.24 0.02 40 / 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 1px 3px oklch(0.24 0.02 40 / 0.04), 0 8px 24px oklch(0.24 0.02 40 / 0.05);
+}
+
+.shadow-glow-primary {
+  box-shadow: var(--shadow-glow);
+}
+
+.shadow-button {
+  box-shadow: 0 4px 16px oklch(0.706 0.138 156 / 0.3);
+}
+
+.shadow-button-danger {
+  box-shadow: 0 4px 16px oklch(0.628 0.205 27 / 0.3);
+}
+
+.shadow-button-primary {
+  box-shadow: 0 2px 8px oklch(0.72 0.16 25 / 0.2);
+}
+
+/* Borders */
+.border-default {
+  border-color: var(--wa-border);
+}
+
+.border-strong {
+  border-color: var(--wa-border-strong);
+}
+
+.border-selected {
+  border-color: var(--coral-500) !important;
+  box-shadow: 0 0 0 2px var(--coral-500), 0 4px 16px oklch(0.72 0.16 25 / 0.2) !important;
+}
+
+/* Text Colors */
+.text-primary {
+  color: var(--fg1);
+}
+
+.text-secondary {
+  color: var(--fg2);
+}
+
+.text-tertiary {
+  color: var(--fg3);
+}
+
+.text-on-accent {
+  color: var(--fg-on-accent);
+}
+
+/* Badge/Tag Backgrounds */
+.badge-soft {
+  background: oklch(0.94 0.02 40 / 0.5);
+  color: var(--stone-600);
+}
+
+.dark .badge-soft {
+  background: oklch(0.25 0.02 40 / 0.5);
+  color: var(--stone-400);
+}
+
+/* Kbd Tag Styles */
+.kbd-light {
+  background: oklch(1 0 0) !important;
+  border: 2px solid oklch(0.75 0.02 40) !important;
+  color: var(--stone-800) !important;
+  box-shadow: 0 2px 4px oklch(0 0 0 / 0.15), inset 0 -1px 2px oklch(0 0 0 / 0.1) !important;
+  font-weight: 600 !important;
+}
+
+.dark .kbd-light {
+  background: oklch(0.35 0.02 40) !important;
+  border: 2px solid oklch(0.5 0.04 40) !important;
+  color: var(--stone-100) !important;
+  box-shadow: 0 2px 4px oklch(0 0 0 / 0.4), inset 0 -1px 2px oklch(1 0 0 / 0.1) !important;
+  font-weight: 600 !important;
+}
+
+.kbd-on-accent {
+  background: oklch(1 0 0) !important;
+  border: 2px solid oklch(0.8 0 0 / 0.8) !important;
+  color: var(--stone-900) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 5px oklch(0 0 0 / 0.25), inset 0 -1px 3px oklch(0 0 0 / 0.15) !important;
+}
+
+.dark .kbd-on-accent {
+  background: oklch(0.2 0 0) !important;
+  border: 2px solid oklch(0.45 0 0) !important;
+  color: var(--stone-50) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 5px oklch(0 0 0 / 0.6), inset 0 -1px 3px oklch(1 0 0 / 0.15) !important;
+}
+
+/* Hero/Header Backgrounds */
+.hero-bg {
+  background: oklch(0.94 0.06 35 / 0.4);
+  border: 1px solid oklch(0.88 0.08 35 / 0.3);
+}
+
+.dark .hero-bg {
+  background: oklch(0.22 0.06 35 / 0.4);
+  border: 1px solid oklch(0.28 0.08 35 / 0.3);
+}
+
+/* Status Indicator */
+.status-pulse {
+  background: var(--coral-500);
+  box-shadow: 0 0 6px var(--coral-500);
+}
+
+/* Input/Form Backgrounds */
+.input-bg {
+  background: oklch(1 0 0 / 0.5);
+  border-color: oklch(0.88 0.04 40 / 0.3);
+}
+
+.dark .input-bg {
+  background: oklch(0.2 0.01 40 / 0.5);
+  border-color: oklch(0.35 0.04 40 / 0.4);
+}
+
+/* Preview Box */
+.preview-bg {
+  background: oklch(0.94 0.02 40 / 0.5);
+}
+
+.dark .preview-bg {
+  background: oklch(0.22 0.02 40 / 0.5);
+}
+
+/* Draft Reply Container */
+.draft-reply-bg {
+  background: oklch(1 0 0 / 0.3);
+}
+
+.dark .draft-reply-bg {
+  background: oklch(0.2 0 0 / 0.3);
+}
+
+/* Header Background */
+.header-bg {
+  background: oklch(1 0 0 / 0.65);
+  border-color: oklch(0.88 0.02 40 / 0.25);
+  box-shadow: 0 1px 3px oklch(0.24 0.02 40 / 0.06);
+}
+
+.dark .header-bg {
+  background: oklch(0.18 0.01 40 / 0.65);
+  border-color: oklch(0.3 0.02 40 / 0.25);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.2);
+}

@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Finlandica:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "./theme-classes.css";
+
+/* ============================================================================
+   WhereAt Design System + shadcn/ui compatibility
+   ============================================================================ */
+
+:root {
+  /* ---- WhereAt Font families ---------------------------------------------------- */
+  --font-display: 'Finlandica', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- WhereAt Raw Palette ---------------------------------------------------- */
+  --coral-50:  oklch(0.971 0.013 40);
+  --coral-100: oklch(0.945 0.030 38);
+  --coral-200: oklch(0.898 0.060 37);
+  --coral-300: oklch(0.835 0.098 36);
+  --coral-400: oklch(0.762 0.142 35);
+  --coral-500: oklch(0.702 0.172 33);
+  --coral-600: oklch(0.632 0.180 31);
+  --coral-700: oklch(0.548 0.168 30);
+  --coral-800: oklch(0.468 0.140 30);
+  --coral-900: oklch(0.398 0.110 31);
+
+  --amber-50:  oklch(0.978 0.020 82);
+  --amber-100: oklch(0.952 0.044 82);
+  --amber-300: oklch(0.870 0.110 78);
+  --amber-400: oklch(0.818 0.142 75);
+  --amber-500: oklch(0.772 0.158 72);
+  --amber-600: oklch(0.700 0.150 66);
+
+  --teal-50:   oklch(0.972 0.018 200);
+  --teal-100:  oklch(0.940 0.038 200);
+  --teal-300:  oklch(0.812 0.082 198);
+  --teal-400:  oklch(0.736 0.098 197);
+  --teal-500:  oklch(0.672 0.104 196);
+  --teal-600:  oklch(0.598 0.100 197);
+  --teal-700:  oklch(0.508 0.088 198);
+
+  --jade-100:  oklch(0.945 0.045 158);
+  --jade-500:  oklch(0.706 0.138 156);
+  --jade-600:  oklch(0.628 0.130 157);
+
+  --red-100:   oklch(0.940 0.038 28);
+  --red-500:   oklch(0.628 0.205 27);
+  --red-600:   oklch(0.560 0.198 27);
+
+  --stone-0:   oklch(0.998 0.002 60);
+  --stone-50:  oklch(0.986 0.005 64);
+  --stone-100: oklch(0.966 0.008 62);
+  --stone-150: oklch(0.945 0.009 60);
+  --stone-200: oklch(0.922 0.011 58);
+  --stone-300: oklch(0.874 0.013 56);
+  --stone-400: oklch(0.758 0.015 52);
+  --stone-500: oklch(0.638 0.016 48);
+  --stone-600: oklch(0.520 0.017 44);
+  --stone-700: oklch(0.418 0.016 42);
+  --stone-800: oklch(0.308 0.015 40);
+  --stone-850: oklch(0.258 0.014 38);
+  --stone-900: oklch(0.218 0.013 38);
+  --stone-950: oklch(0.172 0.012 36);
+
+  /* ---- WhereAt Radii ------------------------------------------------------------ */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-2xl: 34px;
+  --radius-full: 999px;
+
+  /* ---- WhereAt Motion ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+
+  /* ---- WhereAt Light Theme ---------------------------------------------------- */
+  --bg: var(--stone-50);
+  --surface: var(--stone-0);
+  --surface-2: var(--stone-100);
+  --surface-3: var(--stone-150);
+  --surface-selected: oklch(0.98 0.03 35 / 0.8);
+
+  --glass-bg: oklch(1 0 0 / 0.62);
+  --glass-bg-strong: oklch(1 0 0 / 0.82);
+  --glass-border: oklch(1 0 0 / 0.7);
+  --glass-blur: 22px;
+
+  --fg1: var(--stone-900);
+  --fg2: var(--stone-600);
+  --fg3: var(--stone-500);
+  --fg-on-accent: var(--stone-0);
+
+  --wa-border: oklch(0.5 0.02 45 / 0.14);
+  --wa-border-strong: oklch(0.4 0.02 45 / 0.24);
+
+  --wa-primary: var(--coral-500);
+  --wa-primary-hover: var(--coral-600);
+  --wa-primary-press: var(--coral-700);
+  --wa-primary-soft: var(--coral-50);
+
+  --wa-accent: var(--amber-500);
+  --wa-accent-soft: var(--amber-50);
+  --wa-support: var(--teal-500);
+  --wa-support-soft: var(--teal-50);
+
+  --wa-success: var(--jade-600);
+  --wa-danger: var(--red-500);
+  --wa-warning: var(--amber-600);
+
+  --shadow-color: 24 14 10;
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-sm: 0 2px 6px rgb(var(--shadow-color) / 0.07), 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-md: 0 6px 20px rgb(var(--shadow-color) / 0.09), 0 2px 6px rgb(var(--shadow-color) / 0.06);
+  --shadow-lg: 0 18px 48px rgb(var(--shadow-color) / 0.14), 0 6px 16px rgb(var(--shadow-color) / 0.08);
+  --shadow-glow: 0 8px 28px oklch(0.702 0.172 33 / 0.32);
+
+  /* Semantic gradient tokens */
+  --gradient-hero-1: oklch(0.88 0.08 40 / 0.3);
+  --gradient-hero-2: oklch(0.94 0.04 60 / 0.2);
+  --body-bg-base: var(--stone-50);
+
+  /* ---- shadcn/ui compatibility (mapped to WhereAt tokens) -------------------- */
+  --background: 0 0% 100%;
+  --foreground: var(--fg1);
+  --card: var(--surface);
+  --card-foreground: var(--fg1);
+  --popover: var(--glass-bg-strong);
+  --popover-foreground: var(--fg1);
+  --primary: var(--coral-500);
+  --primary-foreground: var(--fg-on-accent);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--fg1);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--fg2);
+  --accent: var(--wa-accent);
+  --accent-foreground: var(--fg1);
+  --destructive: var(--wa-danger);
+  --destructive-foreground: var(--fg-on-accent);
+  --border: var(--wa-border);
+  --input: var(--wa-border);
+  --ring: var(--wa-primary);
+  --radius: var(--radius-lg);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: radial-gradient(ellipse 120% 90% at 50% -10%,
+          var(--gradient-hero-1),
+          var(--gradient-hero-2) 50%,
+          transparent 75%
+        ),
+        var(--body-bg-base);
+  color: var(--fg1);
+  font-family: var(--font-body);
+}
+
+/* ============================================================================
+   Dark Theme
+   ============================================================================ */
+
+.dark {
+  /* Dark Theme Overrides */
+  --bg: var(--stone-900);
+  --surface: var(--stone-850);
+  --surface-2: var(--stone-800);
+  --surface-3: var(--stone-700);
+  --surface-selected: oklch(0.28 0.03 35 / 0.9);
+
+  --glass-bg: oklch(0.2 0.01 40 / 0.62);
+  --glass-bg-strong: oklch(0.18 0.01 40 / 0.82);
+  --glass-border: oklch(0.3 0.01 40 / 0.3);
+
+  --fg1: var(--stone-50);
+  --fg2: var(--stone-400);
+  --fg3: var(--stone-500);
+  --fg-on-accent: var(--stone-900);
+
+  --wa-border: oklch(0.35 0.02 45 / 0.2);
+  --wa-border-strong: oklch(0.45 0.02 45 / 0.35);
+
+  --shadow-color: 0 0 0;
+  --shadow-glow: 0 8px 28px oklch(0.702 0.172 33 / 0.42);
+
+  /* Semantic gradient tokens for dark mode */
+  --gradient-hero-1: oklch(0.25 0.08 40 / 0.5);
+  --gradient-hero-2: oklch(0.22 0.04 60 / 0.3);
+  --body-bg-base: var(--stone-900);
+
+  /* shadcn/ui dark mode overrides */
+  --background: 222.2 84% 4.9%;
+  --foreground: var(--fg1);
+  --card: var(--surface);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--fg2);
+  --popover: var(--glass-bg-strong);
+}
